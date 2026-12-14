@@ -3,6 +3,10 @@
   "name": "ai.airshelf/toolbox",
   "title": "toolbox",
   "description": "Tools for coding agents on one balance: search, fetch, read, check, ask. Receipt on every answer.",
+  "repository": {
+    "url": "https://github.com/airshelf/toolbox-mcp",
+    "source": "github"
+  },
   "version": "1.0.0",
   "websiteUrl": "https://tools.airshelf.ai",
   "remotes": [

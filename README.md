@@ -79,7 +79,7 @@ To end a token, sign in at https://tools.airshelf.ai/start and press "Replace my
 
 ## Problems and credit
 
-Open an issue in this repo.
+[Open an issue](https://github.com/airshelf/toolbox-mcp/issues) in this repo.
 For more credit or to delete your account, write to evgeny@airshelf.ai.
 
 ## Licence
