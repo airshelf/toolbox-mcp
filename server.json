@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.airshelf/toolbox",
+  "title": "toolbox",
+  "description": "Tools for coding agents on one balance: search, fetch, read, check, ask. Receipt on every answer.",
+  "version": "1.0.0",
+  "websiteUrl": "https://tools.airshelf.ai",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://door.tools.airshelf.ai/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <token>. Get a token at https://tools.airshelf.ai/start",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

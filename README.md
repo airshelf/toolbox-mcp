@@ -1,0 +1,87 @@
+# toolbox
+
+Toolbox gives your coding agent paid tools by the call, over one MCP connection and one balance.
+No subscription per vendor. Free tools are tried first, and every answer ends with a receipt.
+
+**Public beta.** Sign up at https://tools.airshelf.ai/start to get a token.
+
+The service is closed source. This repo holds its docs and its issue tracker.
+
+## Connect
+
+For Claude Code, run this line with your token in it:
+
+```
+claude mcp add --transport http toolbox https://door.tools.airshelf.ai/mcp --header "Authorization: Bearer <token>"
+```
+
+For any other client that takes a remote HTTP MCP server, add the URL and the header:
+
+```json
+{
+  "mcpServers": {
+    "toolbox": {
+      "url": "https://door.tools.airshelf.ai/mcp",
+      "headers": { "Authorization": "Bearer <token>" }
+    }
+  }
+}
+```
+
+Keep the token private. Never paste it into a chat or a file you share.
+
+## What your agent gets
+
+One connection gives your agent 26 tools.
+
+| For | Tools |
+|---|---|
+| The web | `search`, `fetch` a page, `screenshot`, `browse` in a private browser session |
+| Documents and media | `read` a PDF, scan or office file, `transcript` of a video, `look` at a picture or video |
+| Checking | `check` a quote against a page, `ground` an answer against sources, `shield`, `moderate`, `redact` |
+| Models | `ask` another model, `translate`, `speak`, `image`, `embed`, `rerank` |
+| Places and code | `map` for places, routes and weather, `run` Python in a sandbox |
+| Outside vendors | `market_find`, `market_inspect`, `market_call` |
+| Your account | `tools` for today's prices, `balance` |
+
+The market tools reach outside vendors' data by the call. Examples from the page today:
+
+- **Finance:** stock quotes, company financials, SEC insider filings, market news.
+- **SEO:** Google rankings for a keyword, what a site ranks for, backlink summaries.
+- **Companies and contacts:** look up a company, find or verify a work email.
+- **Web:** Google search, scrape a page.
+
+What you send to a market tool goes to o11.ai and that vendor.
+
+See the [full list of jobs](https://tools.airshelf.ai/#jobs) and the [market examples](https://tools.airshelf.ai/#market).
+Prices, kept answers and context cost are answered in the [questions list](https://tools.airshelf.ai/#asked).
+
+## A receipt
+
+A free `search` call through the door ended with this line:
+
+```
+served_by: quick_search | tried: quick_search | ms: 971 | cost_usd: 0.000000
+```
+
+It names each tool tried, the one that served, the time and the cost.
+
+## Your data
+
+Clerk keeps your email. We keep a hash of your email and a hash of your token.
+For each call we keep the tool, the time and the site's host name, never the full address or the query.
+Read the [privacy and beta terms](https://tools.airshelf.ai/start#privacy-title).
+
+## Remove it
+
+Remove `toolbox` from your MCP client.
+To end a token, sign in at https://tools.airshelf.ai/start and press "Replace my token". The old token stops working at once.
+
+## Problems and credit
+
+Open an issue in this repo.
+For more credit or to delete your account, write to evgeny@airshelf.ai.
+
+## Licence
+
+The text in this repo is MIT licensed.
