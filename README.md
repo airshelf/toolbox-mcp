@@ -44,16 +44,19 @@ mkdir -p ~/.local/bin && curl -fsSL https://tools.airshelf.ai/toolbox -o ~/.loca
 The start page shows both lines with your token in them. `TOOLBOX_TOKEN` in the environment works too.
 
 ```sh
-toolbox search "27 inch 4k monitor price" > s1.txt &
-toolbox search "Dell U2723QE review" > s2.txt &
+toolbox search "27 inch 4k monitor price" > s1.txt 2> s1.receipt &
+toolbox search "Dell U2723QE review" > s2.txt 2> s2.receipt &
 wait
-grep -h "^served_by" s1.txt s2.txt
+grep -h "^served_by" s1.receipt s2.receipt
 toolbox read https://example.com/manual.pdf --max-chars 50000 > manual.txt
+toolbox search "4k monitor" --json | jq -r .receipt.cost_usd
 toolbox search --help
 ```
 
-Each answer prints as the MCP answer would, receipt last. Exit code 0 means answered, 1 the tool
-failed, 3 no token or no door.
+The answer goes to standard output alone. The receipt and notes go to standard error, and a failed
+call prints nothing on standard output. `--json` prints one object: `answer`, `notes`, `receipt`,
+`saved` and `error`. Exit code 0 means answered, 1 the tool failed, 2 a usage mistake, 3 no token
+or no door.
 
 ## What your agent gets
 
