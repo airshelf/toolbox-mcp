@@ -37,11 +37,13 @@ Answers go to files and pipes, so an agent can run several at once and search th
 It is one Python file with no dependencies. Install it, then save your token:
 
 ```sh
-mkdir -p ~/.local/bin && curl -fsSL https://tools.airshelf.ai/toolbox -o ~/.local/bin/toolbox && chmod +x ~/.local/bin/toolbox
+(mkdir -p ~/.local/bin && tmp=$(mktemp ~/.local/bin/.toolbox.XXXXXXXX) && trap 'rm -f "$tmp"' EXIT && curl -q -fsSL --proto-redir '=https' --max-time 60 https://tools.airshelf.ai/toolbox -o "$tmp" && python3 -I "$tmp" --install && { test ! -e "$tmp" || { echo "Toolbox download did not install. Try again." >&2; exit 1; }; })
 (umask 077 && mkdir -p ~/.config/toolbox && printf '%s\n' '<token>' > ~/.config/toolbox/token)
 ```
 
 The start page shows both lines with your token in them. `TOOLBOX_TOKEN` in the environment works too.
+The install line upgrades an earlier standalone client. If it finds another Toolbox installation,
+it leaves it in place.
 
 ```sh
 toolbox search "27 inch 4k monitor price" > s1.txt 2> s1.receipt &
