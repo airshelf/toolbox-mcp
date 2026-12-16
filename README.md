@@ -30,6 +30,31 @@ For any other client that takes a remote HTTP MCP server, add the URL and the he
 
 Keep the token private. Never paste it into a chat or a file you share.
 
+## Use it from a shell
+
+The `toolbox` command runs the same tools on the same token and balance, one call per command.
+Answers go to files and pipes, so an agent can run several at once and search the results.
+It is one Python file with no dependencies. Install it, then save your token:
+
+```sh
+mkdir -p ~/.local/bin && curl -fsSL https://tools.airshelf.ai/toolbox -o ~/.local/bin/toolbox && chmod +x ~/.local/bin/toolbox
+(umask 077 && mkdir -p ~/.config/toolbox && printf '%s\n' '<token>' > ~/.config/toolbox/token)
+```
+
+The start page shows both lines with your token in them. `TOOLBOX_TOKEN` in the environment works too.
+
+```sh
+toolbox search "27 inch 4k monitor price" > s1.txt &
+toolbox search "Dell U2723QE review" > s2.txt &
+wait
+grep -h "^served_by" s1.txt s2.txt
+toolbox read https://example.com/manual.pdf --max-chars 50000 > manual.txt
+toolbox search --help
+```
+
+Each answer prints as the MCP answer would, receipt last. Exit code 0 means answered, 1 the tool
+failed, 3 no token or no door.
+
 ## What your agent gets
 
 One connection gives your agent 26 tools.
