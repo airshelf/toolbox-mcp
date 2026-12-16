@@ -15,6 +15,8 @@ For Claude Code, run this line with your token in it:
 claude mcp add --transport http toolbox https://door.tools.airshelf.ai/mcp --header "Authorization: Bearer <token>"
 ```
 
+For Codex, open "For Codex and other MCP clients" on the [start page](https://tools.airshelf.ai/start). Copy the block to your personal `~/.codex/config.toml` and restart Codex.
+
 For any other client that takes a remote HTTP MCP server, add the URL and the header:
 
 ```json
