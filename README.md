@@ -9,11 +9,9 @@ The service is closed source. This repo holds its docs and its issue tracker.
 
 ## Connect
 
-For Claude Code, run this line with your token in it:
-
-```
-claude mcp add --transport http toolbox https://door.tools.airshelf.ai/mcp --header "Authorization: Bearer <token>"
-```
+For Claude Code, copy the setup command from the [start page](https://tools.airshelf.ai/start).
+Run it in your own terminal, then restart Claude Code.
+For an existing Toolbox connection, see [setup and token help](https://tools.airshelf.ai/skill.md).
 
 For Codex, open "For Codex and other MCP clients" on the [start page](https://tools.airshelf.ai/start). Copy the block to your personal `~/.codex/config.toml` and restart Codex.
 
