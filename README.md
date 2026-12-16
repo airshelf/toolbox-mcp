@@ -52,13 +52,15 @@ wait
 grep -h "^served_by" s1.receipt s2.receipt
 toolbox read https://example.com/manual.pdf --max-chars 50000 > manual.txt
 toolbox search "4k monitor" --json | jq -r .receipt.cost_usd
+toolbox check https://example.com/ 'Example Domain' --json | jq -r .verdict
 toolbox search --help
 ```
 
 The answer goes to standard output alone. The receipt and notes go to standard error, and a failed
-call prints nothing on standard output. `--json` prints one object: `answer`, `notes`, `receipt`,
-`saved` and `error`. Exit code 0 means answered, 1 the tool failed, 2 a usage mistake, 3 no token
-or no door.
+call in text mode prints nothing on standard output. `--json` always includes `answer`, `notes`,
+`receipt`, `saved` and `error`. A completed quote check also includes `verdict`, `sha256`, and
+the other top-level quote receipt fields shared with the installed CLI.
+Exit code 0 means answered, 1 the tool failed, 2 a usage mistake, 3 no token or no door.
 
 ## What your agent gets
 
