@@ -37,15 +37,14 @@ Answers go to files and pipes, so an agent can run several at once and search th
 It is one Python file with no dependencies. On the [start page](https://tools.airshelf.ai/start),
 use **Copy shell setup** to install, save your token, and run a free quote check. Look for `found`.
 
-For manual setup, replace `<token>` and run this block.
+To install the client on its own, run this command.
 
 ```sh
-(mkdir -p ~/.local/bin && tmp=$(mktemp ~/.local/bin/.toolbox.XXXXXXXX) && trap 'rm -f "$tmp"' EXIT && curl -q -fsSL --proto-redir '=https' --max-time 60 https://tools.airshelf.ai/toolbox -o "$tmp" && python3 -I "$tmp" --install && { test ! -e "$tmp" || { echo "Toolbox download did not install. Try again." >&2; exit 1; }; }) &&
-(umask 077 && mkdir -p ~/.config/toolbox && printf '%s\n' '<token>' > ~/.config/toolbox/token) &&
-(unset TOOLBOX_TOKEN TOOLBOX_URL && ~/.local/bin/toolbox check https://example.com/ 'Example Domain' --json)
+(mkdir -p ~/.local/bin && tmp=$(mktemp ~/.local/bin/.toolbox.XXXXXXXX) && trap 'rm -f "$tmp"' EXIT && curl -q -fsSL --proto-redir '=https' --max-time 60 https://tools.airshelf.ai/toolbox -o "$tmp" && python3 -I "$tmp" --install && { test ! -e "$tmp" || { echo "Toolbox download did not install. Try again." >&2; exit 1; }; })
 ```
 
-`TOOLBOX_TOKEN` in the environment works for subsequent client commands, too.
+**Copy shell setup** saves your token at `~/.config/toolbox/token`.
+You can also set `TOOLBOX_TOKEN` for a single shell session without saving it to disk.
 The install line upgrades an earlier standalone client. If it finds another Toolbox installation,
 it leaves it in place.
 
